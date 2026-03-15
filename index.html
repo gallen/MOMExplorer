@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Monmouth County Explorer</title>
+    <meta
+      name="description"
+      content="Explore Monmouth County, New Jersey through an interactive map of local landmarks, places of interest, and short history notes."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231c342f'/%3E%3Cpath d='M32 10c9.941 0 18 8.059 18 18 0 13.5-18 28-18 28S14 41.5 14 28c0-9.941 8.059-18 18-18z' fill='%23126d82'/%3E%3Ccircle cx='32' cy='28' r='7' fill='%23fffaf2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <noscript class="noscript-banner">
+        This site needs JavaScript enabled to render the Monmouth County map and POI details.
+      </noscript>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Monmouth County, New Jersey</p>
+          <h1>Open a county map, then move through shoreline landmarks, battlefields, and local arts stops.</h1>
+          <p class="lede">
+            The map loads on Monmouth County and pairs each point of interest with a short description,
+            local context, and a plain-language history note.
+          </p>
+
+          <div class="hero-stats" aria-label="Site highlights">
+            <article class="stat-block">
+              <strong>6</strong>
+              <span>featured POIs</span>
+            </article>
+            <article class="stat-block">
+              <strong>3</strong>
+              <span>county themes</span>
+            </article>
+            <article class="stat-block">
+              <strong>1</strong>
+              <span>interactive map</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-note">
+          <p class="eyebrow">How It Works</p>
+          <h2>Use cards or markers to focus the map.</h2>
+          <p>
+            Filter by theme, click any marker, or choose a card in the sidebar to jump straight to that
+            place and read its historical background.
+          </p>
+          <div class="hero-badge">Leaflet + OpenStreetMap</div>
+        </aside>
+      </header>
+
+      <main class="dashboard">
+        <section class="map-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">County Map</p>
+              <h2>Monmouth County focus</h2>
+            </div>
+
+            <div id="filters" class="filters" aria-label="Filter points of interest"></div>
+          </div>
+
+          <div id="map" aria-label="Interactive map of Monmouth County with highlighted places of interest"></div>
+
+          <div class="map-caption">
+            <p>
+              Showing <strong id="visibleCount">6</strong> curated stops across Monmouth County.
+            </p>
+            <p id="selectionMeta">Selected stop: Monmouth Battlefield State Park</p>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section id="detailPanel" class="detail-card" aria-live="polite">
+            <p class="eyebrow">Selected Place</p>
+            <h2>Loading county landmarks...</h2>
+          </section>
+
+          <section class="poi-list-section">
+            <div class="panel-head compact">
+              <div>
+                <p class="eyebrow">Points Of Interest</p>
+                <h2>Places to explore</h2>
+              </div>
+            </div>
+
+            <div id="poiList" class="poi-list"></div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <p>Map tiles &copy; OpenStreetMap contributors. History summaries are paraphrased from public historical references.</p>
+      </footer>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
