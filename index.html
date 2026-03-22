@@ -82,6 +82,19 @@
     </div>
   </div>
 
+  <div id="game-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn" aria-label="Close game">✕</button>
+      <h2 id="game-title">Mini-Game</h2>
+      <div id="game-body"></div>
+      <p id="game-feedback" aria-live="polite"></p>
+      <div class="game-buttons">
+        <button id="next-question" class="btn">Next</button>
+        <button id="close-game" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Using Leaflet by default; Google Maps optionally if you replace the key and uncomment below. -->
   <!-- <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=geometry&callback=initMap"></script> -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

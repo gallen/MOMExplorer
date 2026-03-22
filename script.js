@@ -296,6 +296,17 @@ const sourceTitle = document.getElementById('source-title');
 const sourceBody = document.getElementById('source-body');
 const closeSourceModal = document.getElementById('close-source-modal');
 const closeSource = document.getElementById('close-source');
+const gameModal = document.getElementById('game-modal');
+const gameTitle = document.getElementById('game-title');
+const gameBody = document.getElementById('game-body');
+const gameFeedback = document.getElementById('game-feedback');
+const nextQuestion = document.getElementById('next-question');
+const closeModal = document.getElementById('close-modal');
+const closeGame = document.getElementById('close-game');
+const moveUpBtn = document.getElementById('move-up');
+const moveLeftBtn = document.getElementById('move-left');
+const moveDownBtn = document.getElementById('move-down');
+const moveRightBtn = document.getElementById('move-right');
 
 let map;
 let mapProvider = 'google';
@@ -443,27 +454,41 @@ function wireEvents() {
   openTriviaBtn.addEventListener('click', () => startGame('trivia'));
   openTimelineBtn.addEventListener('click', () => startGame('timeline'));
   openArtifactBtn.addEventListener('click', () => startGame('artifact'));
-  nextQuestion.addEventListener('click', nextQuestionInGame);
-  closeModal.addEventListener('click', () => showModal(false));
-  closeGame.addEventListener('click', () => showModal(false));
+  nextQuestion?.addEventListener('click', nextQuestionInGame);
+  closeModal?.addEventListener('click', () => showModal(false));
+  closeGame?.addEventListener('click', () => showModal(false));
 
   closeSourceModal.addEventListener('click', () => showSourceModal(false));
   closeSource.addEventListener('click', () => showSourceModal(false));
   window.addEventListener('keydown', (event) => {
+    if (isMovementKey(event.key)) {
+      event.preventDefault();
+    }
+
     if (event.key === 'Escape') {
       showModal(false);
       return;
     }
+
     movePlayerByKey(event.key);
   });
+
+  moveUpBtn?.addEventListener('click', () => movePlayerByKey('ArrowUp'));
+  moveLeftBtn?.addEventListener('click', () => movePlayerByKey('ArrowLeft'));
+  moveDownBtn?.addEventListener('click', () => movePlayerByKey('ArrowDown'));
+  moveRightBtn?.addEventListener('click', () => movePlayerByKey('ArrowRight'));
 
   window.addEventListener('resize', () => {
     refreshMapSize();
   });
 }
 
+function isMovementKey(key) {
+  return ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's', 'A', 'D', 'W', 'S'].includes(key);
+}
+
 function movePlayerByKey(key) {
-  if (!playerMarker || gameModal.classList.contains('show')) return;
+  if (!playerMarker || isGameModalOpen()) return;
 
   let dLat = 0;
   let dLng = 0;
@@ -489,6 +514,18 @@ function movePlayerByKey(key) {
     updateTracker(next);
     checkNearbyLocation(next);
   }
+}
+
+function isGameModalOpen() {
+  return Boolean(gameModal && gameModal.classList.contains('show'));
+}
+
+function showModal(show) {
+  if (!gameModal) return;
+
+  gameModal.classList.toggle('show', show);
+  gameModal.setAttribute('aria-hidden', String(!show));
+  document.body.style.overflow = show ? 'hidden' : '';
 }
 
 function updateTracker(latlng) {
